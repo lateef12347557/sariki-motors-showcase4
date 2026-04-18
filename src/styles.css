@@ -1,0 +1,199 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Sariki Motors — Heritage Mahogany & Whiskey Gold
+ * Editorial luxury automotive design system.
+ * Playfair Display (display serif) + Jost (sans).
+ */
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/playfairdisplay/v37/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvUDQ.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/playfairdisplay/v37/nuFRD-vYSZviVYUb_rj3ij__anPXDTngiNVS46zUygdm0g.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Jost";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/jost/v15/92zPtBhPNqw79Ij1E865zBUv7myjJQVGPokMmuHL.woff2")
+    format("woff2");
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand semantic tokens */
+  --color-espresso: var(--espresso);
+  --color-mahogany: var(--mahogany);
+  --color-whiskey: var(--whiskey);
+  --color-whiskey-glow: var(--whiskey-glow);
+  --color-cream: var(--cream);
+  --color-parchment: var(--parchment);
+
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-elegant: 0 30px 60px -20px oklch(0 0 0 / 0.6);
+  --shadow-glow: 0 0 80px -10px oklch(0.72 0.13 60 / 0.4);
+
+  --animate-fade-in: fade-in 0.6s ease-out both;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slow-zoom: slow-zoom 12s ease-out both;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slow-zoom {
+  from { transform: scale(1.05); }
+  to { transform: scale(1.15); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Brand palette — Heritage Mahogany & Whiskey Gold */
+  --espresso: oklch(0.13 0.012 40);       /* #110C0A deep espresso */
+  --mahogany: oklch(0.22 0.028 35);       /* #2C1B14 mahogany */
+  --whiskey: oklch(0.72 0.13 60);         /* #C48A43 whiskey gold */
+  --whiskey-glow: oklch(0.82 0.14 75);    /* lighter gold */
+  --cream: oklch(0.94 0.018 60);          /* #F5EBE6 cream */
+  --parchment: oklch(0.65 0.025 50);      /* #9E8B7A parchment */
+
+  /* Default to dark luxury theme */
+  --background: var(--espresso);
+  --foreground: var(--cream);
+  --card: oklch(0.18 0.022 38);
+  --card-foreground: var(--cream);
+  --popover: oklch(0.18 0.022 38);
+  --popover-foreground: var(--cream);
+  --primary: var(--whiskey);
+  --primary-foreground: var(--espresso);
+  --secondary: var(--mahogany);
+  --secondary-foreground: var(--cream);
+  --muted: oklch(0.2 0.02 35);
+  --muted-foreground: var(--parchment);
+  --accent: var(--whiskey);
+  --accent-foreground: var(--espresso);
+  --destructive: oklch(0.55 0.21 25);
+  --destructive-foreground: var(--cream);
+  --border: oklch(0.72 0.13 60 / 0.12);
+  --input: oklch(0.72 0.13 60 / 0.18);
+  --ring: var(--whiskey);
+}
+
+.light {
+  --background: var(--cream);
+  --foreground: var(--espresso);
+  --card: oklch(0.97 0.012 60);
+  --card-foreground: var(--espresso);
+  --popover: oklch(0.97 0.012 60);
+  --popover-foreground: var(--espresso);
+  --primary: oklch(0.45 0.1 50);
+  --primary-foreground: var(--cream);
+  --secondary: oklch(0.9 0.02 55);
+  --secondary-foreground: var(--espresso);
+  --muted: oklch(0.92 0.015 55);
+  --muted-foreground: oklch(0.42 0.025 45);
+  --accent: var(--whiskey);
+  --accent-foreground: var(--espresso);
+  --border: oklch(0.13 0.012 40 / 0.12);
+  --input: oklch(0.13 0.012 40 / 0.16);
+  --ring: var(--whiskey);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background-color: var(--color-whiskey);
+    color: var(--color-espresso);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility eyebrow {
+  color: var(--color-whiskey);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--color-whiskey) 50%,
+    transparent
+  );
+}
+@utility glass-panel {
+  background-color: oklch(0.22 0.028 35 / 0.4);
+  backdrop-filter: blur(24px);
+  border: 1px solid oklch(0.72 0.13 60 / 0.15);
+}
